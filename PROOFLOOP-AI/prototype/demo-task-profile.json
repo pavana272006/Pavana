@@ -1,0 +1,73 @@
+{
+  "task_id": "ILLUSTRATIVE-DEMO-ONLY",
+  "title": "Routine equipment service visit",
+  "source_pack_version": "NOT-AN-EY-TASK-PACK",
+  "notice": "Illustrative data used only to demonstrate workflow mechanics. Replace with the exact organiser-defined EY task, checklist and validation rules.",
+  "checklist": [
+    {
+      "id": "asset-reference",
+      "instruction": "Record asset reference and source.",
+      "evidence_types": [
+        "form",
+        "image"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "photo-evidence",
+      "instruction": "Attach a readable photo required by the task pack.",
+      "evidence_types": [
+        "image"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "worker-observation",
+      "instruction": "Capture spoken or typed observation.",
+      "evidence_types": [
+        "voice",
+        "observation"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "recorded-value",
+      "instruction": "Compare worker note with task-form value.",
+      "evidence_types": [
+        "form",
+        "measurement",
+        "voice"
+      ],
+      "mandatory": true
+    }
+  ],
+  "validation_rules": [
+    {
+      "id": "required-fields",
+      "rule_type": "required",
+      "expression": "asset_reference, worker_observation and form_value must be present",
+      "source_reference": "Illustrative demo rule"
+    },
+    {
+      "id": "cross-source-match",
+      "rule_type": "consistency",
+      "expression": "worker_value matches form_value; mismatch must be escalated, never auto-corrected",
+      "source_reference": "Illustrative demo rule"
+    }
+  ],
+  "authority_boundaries": [
+    "Do not certify equipment condition or safety.",
+    "Do not infer unobserved measurements.",
+    "Escalate professional conclusions to a qualified reviewer."
+  ],
+  "report_fields": [
+    "task_id",
+    "evidence_coverage",
+    "evidence_links",
+    "missing_items",
+    "contradictions",
+    "confidence",
+    "unresolved_issues",
+    "reviewer_action"
+  ]
+}

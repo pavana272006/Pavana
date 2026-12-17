@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PROOFLOOP Task Profile Adapter",
+  "description": "Proposed adapter only. The exact EY-issued task pack remains the source of truth.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "title",
+    "checklist",
+    "validation_rules",
+    "authority_boundaries"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "source_pack_version": {
+      "type": "string"
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "instruction",
+          "evidence_types"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "evidence_types": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "voice",
+                "image",
+                "form",
+                "document",
+                "measurement",
+                "observation"
+              ]
+            }
+          },
+          "mandatory": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "validation_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule_type",
+          "expression"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule_type": {
+            "enum": [
+              "required",
+              "range",
+              "cross_field",
+              "consistency",
+              "format"
+            ]
+          },
+          "expression": {
+            "type": "string"
+          },
+          "source_reference": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "authority_boundaries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "report_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

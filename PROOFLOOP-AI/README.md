@@ -1,6 +1,8 @@
 # PROOFLOOP AI
 ## EY Techathon 7.0 — Problem Statement 2: AI for every worker
 
+**Team: The Straw Hats**
+
 PROOFLOOP is a voice-and-vision Field Task Reality Check copilot concept. It guides a frontline worker through one organiser-defined task, links material facts to source evidence, identifies missing, unreadable or contradictory evidence, applies supplied deterministic rules and prepares a review-ready task-completion quality dossier.
 
 ### Proposed differentiator: Task Evidence Closure Loop
